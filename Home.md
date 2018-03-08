@@ -44,6 +44,12 @@ make wasm
 make html
 make web
 ```
+NB. for the `html` and `web` target the generated files should be served by a http server and not directly opened in a browser eg.
+```
+$ make web
+$ cd extras
+$ python3 -m http.server
+```
 
 # Operating instructions
 
