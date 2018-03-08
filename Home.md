@@ -10,6 +10,7 @@ The Zenroom compiles the same sourcecode to run on Linux in the form of 2 differ
 2. `make static` builds a fully static executable linked to musl-libc (to be operated on embedded platforms)
 3. `make js` or `make wasm` builds different flavors of Javascript modules to be operated from a browser or NodeJS (for client side operations)
 4. `make win` builds a Windows 64bit executable with no DLL dependancy, containing the LUA interpreter and all crypto functions (for client side operations on windows desktops)
+5. `make web` creates in the `extras` folder a simple web page with a REPL and some boilerplate code to show how to use the WebAssembly binary
 
 Remember that if after cloning this source code from git, one should do:
 ```
@@ -41,6 +42,7 @@ For the Javascript and WebAssembly modules the Zenroom provides various targets 
 make js
 make wasm
 make html
+make web
 ```
 
 # Operating instructions
