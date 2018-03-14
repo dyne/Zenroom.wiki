@@ -10,10 +10,14 @@ Other languages are recommended to `exec()` the Zenroom in a separate process an
 
 From **command-line** the Zenroom is operated passing files as
 arguments:
+```
+Usage: zenroom [-dh] [-c config] [-k KEYS] [-a DATA] [ SCRIPT.lua | - ]
+```
+The `-d` flag activates more verbose output for debugging.
 
-```
-Usage: zenroom [-c config] [-k KEYS] [-a DATA] SCRIPT.lua
-```
+The `SCRIPT.lua` can be the path to a script or a single dash (`-`) to instruct zenroom to process the script piped from `stdin`.
+
+### Interactive console
 
 Just executing `zenroom` will open an interactive console with limited functionalities, which is capable to parse finite instruction blocks on each line. To facilitate editing of lines is possible to prefix it with readline using the `rlwrap zenroom` command instead.
 
@@ -21,11 +25,21 @@ The content of the KEYS, DATA and SCRIPT files cannot exceed 500KB.
 
 Try:
 ```sh
-./zenroom-shared      [enter]
+./zenroom-static      [enter]
 print("Hello World!") [enter]
                       [Ctrl-D] to quit
 ```
 Will print Zenroom's execution details on `stderr` and the "Hello World!" string on `stdout`.
+
+### Hashbang executable script
+
+Zenroom also supports being used as an "hashbang" interpreter at the beginning of executable scripts. Just use:
+```sh
+#!/usr/bin/env zenroom-static -
+```
+in the header, please note the final dash which is pretty important to tell zenroom to process the script from `stdin`.
+
+
 
 ## Javascript
 
@@ -63,7 +77,9 @@ nodejs src/zenroom.js zenroom_exec.js examples/hello.lua
 
 The contents of the three strings cannot exceed 500KB in size.
 
-- `conf` is a parsable LUA script declaring configuration variables, for example when `null` the default is:
+### Configuration string
+
+The `conf` file is a parsable LUA script declaring configuration variables, for example when `null` the default is:
 ```lua
 memory_limit = 0
 instruction_limit = 0
@@ -80,7 +96,9 @@ remove_entries = {
 disable_modules = {io = 1};
 ```
 
-- `data` is a simple string, but can be also a json map used to pass multiple arguments and complex data structures. Its contents can be accessed by the `script` using the global variable `DATA` (all uppercase).
+### Data string
+
+The `data` is a simple string, but can be also a json map used to pass multiple arguments and complex data structures. Its contents can be accessed by the `script` using the global variable `DATA` (all uppercase).
 
 For example create a json file containing a map (this can be a string
 passed from javascript)
@@ -104,7 +122,9 @@ args = json.decode(DATA)
 i.print(args)
 ```
 
-- `keys` is also a simple string passed from arguments, separated from DATA since its access permission from caller may be different due to specific privacy restrinctions that may be adopted on the variable. It is accessed by the `script` using the global variable `KEYS`.
+### Keys string
+
+The `keys` is also a simple string passed from arguments, separated from DATA since its access permission from caller may be different due to specific privacy restrinctions that may be adopted on the variable. It is accessed by the `script` using the global variable `KEYS`.
 
 So for instance if we want to encrypt a secret message for multiple
 recipients who have provided us with their public keys, one would load
