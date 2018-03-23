@@ -7,7 +7,7 @@ Activation
 ------------
 
 
-    schema = schema_validation()
+    schema = require "schema"
 
 
 Example
@@ -23,7 +23,7 @@ We read a bunch of tables, each of them looks like this:
 
 A schema describing such a table would be
 
-    local s = schema_validation()
+    local s = require "schema"
 
     rights = s.AllOf(s.NumberFrom(0, 7), s.Integer)
 

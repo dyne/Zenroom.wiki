@@ -77,25 +77,6 @@ nodejs src/zenroom.js zenroom_exec.js examples/hello.lua
 
 The contents of the three strings cannot exceed 500KB in size.
 
-### Configuration string
-
-The `conf` file is a parsable LUA script declaring configuration variables, for example when `null` the default is:
-```lua
-memory_limit = 0
-instruction_limit = 0
-output_limit = 64*1024
-log_level = 7
-path = '/dev/null'
-cpath = '/dev/null'
-remove_entries = {
-	[''] = {'dofile', 'load', 'loadfile','newproxy'},
-	os = {'execute','remove','rename',
-		  'setlocale','tmpname'},
-   math = {'random', 'randomseed'}
- }
-disable_modules = {io = 1};
-```
-
 ### Data string
 
 The `data` is a simple string, but can be also a json map used to pass multiple arguments and complex data structures. Its contents can be accessed by the `script` using the global variable `DATA` (all uppercase).
@@ -115,8 +96,8 @@ final argument, or pipe from stdin or passed as a string argument to
 `zenroom_exec()` from javascript:
 
 ```lua
-i = inspect()
-json = cjson()
+i = require "inspect"
+json = require "json"
 args = json.decode(DATA)
 -- args is now a lua table containing values for each args.argname
 i.print(args)
@@ -154,18 +135,20 @@ secret="this is a secret that noone knows"
 -- this should be a random string every time
 nonce="eishai7Queequot7pooc3eiC7Ohthoh1"
 
-json = cjson()
+json = require "json"
+crypto = require "crypto"
+
 keys = json.decode(KEYS)
 
 res = {}
 
 for name,pubkey in pairs(keys.recipients) do
-   k = exchange_session_x25519(
-	  decode_b58(keys.keyring.secret),
-	  decode_b58(pubkey))
-   enc = encrypt_norx(k,nonce,secret)
+   k = crypto.exchange_session_x25519(
+	  crypto.decode_b58(keys.keyring.secret),
+	  crypto.decode_b58(pubkey))
+   enc = crypto.encrypt_norx(k,nonce,secret)
    -- insert in results
-   res[name]=encode_b58(enc)
+   res[name]=crypto.encode_b58(enc)
 end
 print(json.encode(res))
 ```

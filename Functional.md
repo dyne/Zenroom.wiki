@@ -19,7 +19,7 @@ The @functional module is a slight adaptation of __Moses__, which is also deeply
 Add it to your code:
 
 ```lua
-_ = functional()
+_ = require "functional"
 ```
 
 *Note: Lua purists tend to use "\_" to design a "dummy variable". Here, the usage of this underscore is quite idiomatic and refers to the name [Underscore](http://documentcloud.github.com/underscore/).

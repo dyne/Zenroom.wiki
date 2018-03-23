@@ -6,7 +6,7 @@ logics in a straightforward way.
 In its simplest form, create a standalone state machine using:
 
 ```lua
-machine = statemachine()
+machine = require "statemachine"
 
 local fsm = machine.create({
   initial = 'green',
@@ -43,7 +43,7 @@ state depending on the current state, then provide multiple event entries with
 the same name:
 
 ```lua
-machine = statemachine()
+machine = require "statemachine"
 
 local fsm = machine.create({
   initial = 'hungry',
@@ -101,7 +101,7 @@ All callbacks will be passed the same arguments:
 Callbacks can be specified when the state machine is first created:
 
 ```lua
-machine = statemachine()
+machine = require "statemachine"
 
 local fsm = machine.create({
   initial = 'green',
@@ -151,7 +151,7 @@ By default, if you dont specify any initial state, the state machine will be in 
 state and you would need to provide an event to take it out of this state:
 
 ```lua
-machine = statemachine()
+machine = require "statemachine"
 
 local fsm = machine.create({
   events = {
@@ -169,7 +169,7 @@ If you specify the name of your initial event (as in all the earlier examples), 
 implicit `startup` event will be created for you and fired when the state machine is constructed.
 
 ```lua
-local machine = 'statemachine()
+local machine = require "statemachine"
 
 local fsm = machine.create({
   inital = 'green',
