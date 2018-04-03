@@ -50,3 +50,42 @@ $ make web
 $ cd extras
 $ python3 -m http.server
 ```
+
+# Build instructions for Mobile libraries
+
+### iOS
+
+You need to have install `Xcode` with the `commandline-tools`
+
+There are 3 different targets `ios-sim` `ios-armv7` `ios-arm64` these targets creates an static library with the correct architecture (x86_64, ARMV7, ARM64).
+
+Finally once done all the libraries there is a final target `ios-fat` that put them together creating a fat-binary that you can include into your app. 
+
+Or you can just use the `build-ios.sh` that does all the steps for you!
+
+For using the library just copy `zenroom.a` somewhere in your project and include the zenroom.h file.
+
+### Android
+
+You need to have installed `android-sdk` (if you have Android Studio installed is already there) and set the `ANDROID_HOME` variable.
+
+Also you need to install NDK inside the android-sdk using the Android Studio -> Tools -> Android -> SDK Manager
+
+Finally use the `builld-android.sh` script (be sure that the ANDROID_HOME environment var is set) and you will have at the end `libzenroom-arm.so` and libzenroom-x86.so
+
+To use it in your project just drop `src/Zenroom.java` inside your codebase and the put the `*.so` as following:
+
+```
+src/
+    main/
+         java/
+         jniLibs/
+                 x86/ 
+                      libzenroom.so
+                 armeabi/ 
+                      libzenroom.so
+```
+
+
+
+
