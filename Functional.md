@@ -1,9 +1,11 @@
 # Functional programming on complex data structures in Zenroom
 
-The @functional module is an extension  which provides support for functional programming.
-It provides common operations on tables, arrays, lists, collections, objects, and a lot more.
+The LAMBDA module is an extension which provides support for
+functional programming.  It provides common operations on tables,
+arrays, lists, collections, objects, and a lot more.
 
-The @functional module is a slight adaptation of __Moses__, which is also deeply inspired by Underscore.js.
+The LAMBDA module is a slight adaptation of __Moses__, which is also
+deeply inspired by Underscore.js.
 
 # <a name='TOC'>Table of Contents</a>
 
@@ -15,14 +17,6 @@ The @functional module is a slight adaptation of __Moses__, which is also deeply
 * [Import](#import)
 
 # <a name='adding'>Adding the functional module to your script</a>
-
-Add it to your code:
-
-```lua
-_ = require "functional"
-```
-
-*Note: Lua purists tend to use "\_" to design a "dummy variable". Here, the usage of this underscore is quite idiomatic and refers to the name [Underscore](http://documentcloud.github.com/underscore/).
 
 A large set of functions that can be classified into four categories:
 
@@ -40,16 +34,16 @@ A large set of functions that can be classified into four categories:
 Clears a table. All its values becomes nil. It returns the passed-in table.
 
 ```lua
-local t = _.clear({1,2,'hello',true}) -- => {}
+local t = LAMBDA.clear({1,2,'hello',true}) -- => {}
 ```
 
 ### each (t, f, ...)
-*Aliases: `_.forEach`*.
+*Aliases: `LAMBDA.forEach`*.
 
 Iterates over each key-value pair in table.
 
 ```lua
-_.each({1,2,3},print)
+LAMBDA.each({1,2,3},print)
 
 -- => 1 1
 -- => 2 2
@@ -59,7 +53,7 @@ _.each({1,2,3},print)
 The table can be map-like (array part and hash-part).
 
 ```lua
-_.each({one = 1, two = 2, three = 3},print)
+LAMBDA.each({one = 1, two = 2, three = 3},print)
 
 -- => one 1
 -- => two 2
@@ -70,7 +64,7 @@ Can index and assign in an outer table or in the passed-in table:
 
 ```lua
 t = {'a','b','c'}
-_.each(t,function(i,v)
+LAMBDA.each(t,function(i,v)
   t[i] = v:rep(2)
   print(t[i])
 end)
@@ -81,12 +75,12 @@ end)
 ```
 
 ### eachi (t, f, ...)
-*Aliases: `_.forEachi`*.
+*Aliases: `LAMBDA.forEachi`*.
 
 Iterates only on integer keys in a sparse array table.
 
 ```lua
-_.eachi({1,2,3},print)
+LAMBDA.eachi({1,2,3},print)
 
 -- => 1 1
 -- => 2 2
@@ -97,7 +91,7 @@ The given array can be sparse, or even have a hash-like part.
 
 ```lua
 local t = {a = 1, b = 2, [0] = 1, [-1] = 6, 3, x = 4, 5}
-_.eachi(t,function(i,v)
+LAMBDA.eachi(t,function(i,v)
   print(i,v)
 end)
 
@@ -113,10 +107,10 @@ Collects all values at some specific keys and returns them in an array.
 
 ```lua
 local t = {4,5,6}
-_.at(t,1,3) -- => "{4,6}"
+LAMBDA.at(t,1,3) -- => "{4,6}"
 
 local t = {a = 4, bb = true, ccc = false}
-_.at(t,'a', 'ccc') -- => "{4, false}"
+LAMBDA.at(t,'a', 'ccc') -- => "{4, false}"
 ```
 
 ### count (t, value)
@@ -124,17 +118,17 @@ _.at(t,'a', 'ccc') -- => "{4, false}"
 Counts the number of occurences of a given value in a table.
 
 ```lua
-_.count({1,1,2,3,3,3,2,4,3,2},1) -- => 2
-_.count({1,1,2,3,3,3,2,4,3,2},2) -- => 2
-_.count({1,1,2,3,3,3,2,4,3,2},3) -- => 4
-_.count({false, false, true},false) -- => 2
-_.count({false, false, true},true) -- => 1
+LAMBDA.count({1,1,2,3,3,3,2,4,3,2},1) -- => 2
+LAMBDA.count({1,1,2,3,3,3,2,4,3,2},2) -- => 2
+LAMBDA.count({1,1,2,3,3,3,2,4,3,2},3) -- => 4
+LAMBDA.count({false, false, true},false) -- => 2
+LAMBDA.count({false, false, true},true) -- => 1
 ```
 
 Returns the size of the list in case no value was provided.
 
 ```lua
-_.count({1,1,2,3,3}) -- => 5
+LAMBDA.count({1,1,2,3,3}) -- => 5
 ```
 
 ### countf (t, f, ...)
@@ -142,24 +136,24 @@ _.count({1,1,2,3,3}) -- => 5
 Count the number of occurences of all values passing an iterator test.
 
 ```lua
-_.countf({1,2,3,4,5,6}, function(i,v)
+LAMBDA.countf({1,2,3,4,5,6}, function(i,v)
   return v%2==0
 end) -- => 3
 
-_.countf({print, pairs, os, assert, ipairs}, function(i,v)
+LAMBDA.countf({print, pairs, os, assert, ipairs}, function(i,v)
   return type(v)=='function'
 end) -- => 4
 ```
 
 ### cycle (t, n)
-*Aliases: `_.loop`*.
+*Aliases: `LAMBDA.loop`*.
 
-Returns a function which iterates on each key-value pair in a given table (similarly to `_.each`), except that it restarts iterating again `n` times.
+Returns a function which iterates on each key-value pair in a given table (similarly to `LAMBDA.each`), except that it restarts iterating again `n` times.
 If `n` is not provided, it defaults to 1.
 
 ```lua
 local t = {'a,'b','c'}
-for k,v in _.cycle(t, 2) do
+for k,v in LAMBDA.cycle(t, 2) do
   print(k,v)
 end
 
@@ -175,7 +169,7 @@ Supports array-like tables and map-like tables.
 
 ```lua
 local t = {x = 1, y = 2, z = 3}
-for k,v in _.cycle(t) do
+for k,v in LAMBDA.cycle(t) do
   print(k,v)
 end
 
@@ -185,18 +179,18 @@ end
 ```
 
 ### map (t, f, ...)
-*Aliases: `_.collect`*.
+*Aliases: `LAMBDA.collect`*.
 
 Executes a function on each key-value pairs.
 
 ```lua
-_.map({1,2,3},function(i,v) 
+LAMBDA.map({1,2,3},function(i,v) 
   return v+10 
 end) -- => "{11,12,13}"
 ```
 
 ```lua
-_.map({a = 1, b = 2},function(k,v) 
+LAMBDA.map({a = 1, b = 2},function(k,v) 
   return k..v 
 end) -- => "{a = 'a1', b = 'b2'}"
 ```
@@ -204,18 +198,18 @@ end) -- => "{a = 'a1', b = 'b2'}"
 It also maps key-value pairs to key-value pairs
 
 ```lua
-_.map({a = 1, b = 2},function(k,v) 
+LAMBDA.map({a = 1, b = 2},function(k,v) 
   return k..k, v*2 
 end) -- => "{aa = 2, bb = 4}"
 ```
 
 ### reduce (t, f, state)
-*Aliases: `_.inject`, `_.foldl`*.
+*Aliases: `LAMBDA.inject`, `LAMBDA.foldl`*.
 
 Can sums all values in a table.
 
 ```lua
-_.reduce({1,2,3,4},function(memo,v)
+LAMBDA.reduce({1,2,3,4},function(memo,v)
   return memo+v 
 end) -- => 10
 ```
@@ -223,7 +217,7 @@ end) -- => 10
 Or concatenates all values.
 
 ```lua	
-_.reduce({'a','b','c','d'},function(memo,v) 
+LAMBDA.reduce({'a','b','c','d'},function(memo,v) 
   return memo..v 
 end) -- => abcd	 
 ```
@@ -249,7 +243,7 @@ local function pos(_, v) return v>=0 end
 Then we can perform reduction considering only negative values :
 
 ```lua
-_.reduceby(val, function(memo,v)
+LAMBDA.reduceby(val, function(memo,v)
   return memo+v
 end, 0, neg) -- => -17
 ```
@@ -257,64 +251,64 @@ end, 0, neg) -- => -17
 Or only positive values :
 
 ```lua
-_.reduceby(val, function(memo,v)
+LAMBDA.reduceby(val, function(memo,v)
   return memo+v
 end, 0, pos) -- => 19
 ```
 
 ### reduceRight (t, f, state)
-*Aliases: `_.injectr`, `_.foldr`*.
+*Aliases: `LAMBDA.injectr`, `LAMBDA.foldr`*.
 
-Similar to `_.reduce`, but performs from right to left.
+Similar to `LAMBDA.reduce`, but performs from right to left.
 
 ```lua
 local initial_state = 256
-_.reduceRight({1,2,4,16},function(memo,v) 
+LAMBDA.reduceRight({1,2,4,16},function(memo,v) 
   return memo/v 
 end,initial_state) -- => 2
 ```
 
 ### mapReduce (t, f, state)
-*Aliases: `_.mapr`*.
+*Aliases: `LAMBDA.mapr`*.
 
 Reduces while saving intermediate states.
 
 ```lua
-_.mapReduce({'a','b','c'},function(memo,v) 
+LAMBDA.mapReduce({'a','b','c'},function(memo,v) 
   return memo..v 
 end) -- => "{'a', 'ab', 'abc'}"
 ```
 
 ### mapReduceRight (t, f, state)
-*Aliases: `_.maprr`*.
+*Aliases: `LAMBDA.maprr`*.
 
 Reduces from right to left, while saving intermediate states.
 
 ```lua
-_.mapReduceRight({'a','b','c'},function(memo,v) 
+LAMBDA.mapReduceRight({'a','b','c'},function(memo,v) 
   return memo..v 
 end) -- => "{'c', 'cb', 'cba'}"
 ```
 
 ### include (t, value)
-*Aliases: `_.any`, `_.some`, `_.contains`*.
+*Aliases: `LAMBDA.any`, `LAMBDA.some`, `LAMBDA.contains`*.
 
 Looks for a value in a table.
 
 ```lua
-_.include({6,8,10,16,29},16) -- => true
-_.include({6,8,10,16,29},1) -- => false
+LAMBDA.include({6,8,10,16,29},16) -- => true
+LAMBDA.include({6,8,10,16,29},1) -- => false
 
 local complex_table = {18,{2,{3}}}
 local collection = {6,{18,{2,6}},10,{18,{2,{3}}},29}
-_.include(collection, complex_table) -- => true
+LAMBDA.include(collection, complex_table) -- => true
 ```
 
 Handles iterator functions.
 
 ```lua
 local function isUpper(v) return v:upper()== v end
-_.include({'a','B','c'},isUpper) -- => true
+LAMBDA.include({'a','B','c'},isUpper) -- => true
 ```
 
 ### detect (t, value)
@@ -322,12 +316,12 @@ _.include({'a','B','c'},isUpper) -- => true
 Returns the index of a value in a table.
 
 ```lua
-_.detect({6,8,10,16},8) -- => 2
-_.detect({nil,true,0,true,true},false) -- => nil
+LAMBDA.detect({6,8,10,16},8) -- => 2
+LAMBDA.detect({nil,true,0,true,true},false) -- => nil
 
 local complex_table = {18,{2,6}}
 local collection = {6,{18,{2,6}},10,{18,{2,{3}}},29}
-_.detect(collection, complex_table) -- => 2
+LAMBDA.detect(collection, complex_table) -- => 2
 ```
 
 Handles iterator functions.
@@ -336,7 +330,7 @@ Handles iterator functions.
 local function isUpper(v)
   return v:upper()==v
 end
-_.detect({'a','B','c'},isUpper) -- => 2
+LAMBDA.detect({'a','B','c'},isUpper) -- => 2
 ```
 
 ### where (t, props)
@@ -348,15 +342,15 @@ local tA = {a = 1, b = 2, c = 0}
 local tB = {a = 1, b = 4, c = 1}
 local tC = {a = 4, b = 4, c = 3}
 local tD = {a = 1, b = 2, c = 3}
-local found = _.where({tA, tB, tC, tD}, {a = 1})
+local found = LAMBDA.where({tA, tB, tC, tD}, {a = 1})
 
 -- => found = {tA, tB, tD}
 
-found = _.where({tA, tB, tC, tD}, {b = 4})
+found = LAMBDA.where({tA, tB, tC, tD}, {b = 4})
 
 -- => found = {tB, tC}
 
-found = _.where({tA, tB, tC, tD}, {b = 4, c = 3})
+found = LAMBDA.where({tA, tB, tC, tD}, {b = 4, c = 3})
 
 -- => found = {tC}
 ```
@@ -369,48 +363,48 @@ Looks through a table and returns the first value that matches all of the key-va
 local a = {a = 1, b = 2, c = 3}
 local b = {a = 2, b = 3, d = 4}
 local c = {a = 3, b = 4, e = 5}
-_.findWhere({a, b, c}, {a = 3, b = 4}) == c -- => true
+LAMBDA.findWhere({a, b, c}, {a = 3, b = 4}) == c -- => true
 ```
 
 ### select (t, f, ...)
-*Aliases: `_.filter`*.
+*Aliases: `LAMBDA.filter`*.
 
 Collects values passing a validation test.
 
 ```lua
 -- Even values
-_.select({1,2,3,4,5,6,7}, function(key,value) 
+LAMBDA.select({1,2,3,4,5,6,7}, function(key,value) 
   return (value%2==0)
 end) -- => "{2,4,6}"
 
 -- Odd values
-_.select({1,2,3,4,5,6,7}, function(key,value) 
+LAMBDA.select({1,2,3,4,5,6,7}, function(key,value) 
   return (value%2~=0)
 end) -- => "{1,3,5,7}"
 ```
 
 ### reject (t, f, ...)
-*Aliases: `_.reject`*.
+*Aliases: `LAMBDA.reject`*.
 
 Removes all values failing a validation test:
 
 ```lua
-_.reject({1,2,3,4,5,6,7}, function(key,value) 
+LAMBDA.reject({1,2,3,4,5,6,7}, function(key,value) 
   return (value%2==0)
 end) -- => "{1,3,5,7}"
 
-_.reject({1,2,3,4,5,6,7}, function(key,value) 
+LAMBDA.reject({1,2,3,4,5,6,7}, function(key,value) 
   return (value%2~=0)
 end) -- => "{2,4,6}"
 ```
 
 ### all (t, f, ...)
-*Aliases: `_.every`*.
+*Aliases: `LAMBDA.every`*.
 
 Checks whether or not all elements pass a validation test.
 
 ```lua
-_.all({2,4,6}, function(key,value) 
+LAMBDA.all({2,4,6}, function(key,value) 
   return (value%2==0)
 end) -- => true
 ```
@@ -420,7 +414,7 @@ end) -- => true
 Invokes a given function on each value in a table
 
 ```lua
-_.invoke({'a','bea','cdhza'},string.len) -- => "{1,3,5}"
+LAMBDA.invoke({'a','bea','cdhza'},string.len) -- => "{1,3,5}"
 ```
 
 Can reference the method of the same name in each value.
@@ -431,7 +425,7 @@ function a:call() return 'a' end
 local b, c, d = {}, {}, {}
 b.call, c.call, d.call = a.call, a.call, a.call
 
-_.invoke({a,b,c,d},'call') -- => "{'a','a','a','a'}"
+LAMBDA.invoke({a,b,c,d},'call') -- => "{'a','a','a','a'}"
 ```
 
 ### pluck (t, property)
@@ -443,8 +437,8 @@ local peoples = {
   {name = 'John', age = 23},{name = 'Peter', age = 17},
   {name = 'Steve', age = 15},{age = 33}}
 
-_.pluck(peoples,'age') -- => "{23,17,15,33}"
-_.pluck(peoples,'name') -- => "{'John', 'Peter', 'Steve'}"
+LAMBDA.pluck(peoples,'age') -- => "{23,17,15,33}"
+LAMBDA.pluck(peoples,'name') -- => "{'John', 'Peter', 'Steve'}"
 ```
 
 ### max (t, transform, ...)
@@ -452,8 +446,8 @@ _.pluck(peoples,'name') -- => "{'John', 'Peter', 'Steve'}"
 Returns the maximum value in a collection.
 
 ```lua
-_.max {1,2,3} -- => 3
-_.max {'a','b','c'} -- => 'c'
+LAMBDA.max {1,2,3} -- => 3
+LAMBDA.max {'a','b','c'} -- => 'c'
 ```
 
 Can take an iterator function to extract a specific property.
@@ -462,7 +456,7 @@ Can take an iterator function to extract a specific property.
 local peoples = {
   {name = 'John', age = 23},{name = 'Peter', age = 17},
   {name = 'Steve', age = 15},{age = 33}}
-_.max(peoples,function(people) return people.age end) -- => 33
+LAMBDA.max(peoples,function(people) return people.age end) -- => 33
 ```
 
 ### min (t, transform, ...)
@@ -470,8 +464,8 @@ _.max(peoples,function(people) return people.age end) -- => 33
 Returns the minimum value in a collection.
 
 ```lua
-_.min {1,2,3} -- => 1
-_.min {'a','b','c'} -- => 'a'
+LAMBDA.min {1,2,3} -- => 1
+LAMBDA.min {'a','b','c'} -- => 'a'
 ```
 
 Can take an iterator function to extract a specific property.
@@ -480,7 +474,7 @@ Can take an iterator function to extract a specific property.
 local peoples = {
   {name = 'John', age = 23},{name = 'Peter', age = 17},
   {name = 'Steve', age = 15},{age = 33}}
-_.min(peoples,function(people) return people.age end) -- => 15
+LAMBDA.min(peoples,function(people) return people.age end) -- => 15
 ```
 
 ### shuffle (t, seed)
@@ -488,8 +482,8 @@ _.min(peoples,function(people) return people.age end) -- => 15
 Shuffles a collection.
 
 ```lua
-local list = _.shuffle {1,2,3,4,5,6} -- => "{3,2,6,4,1,5}"
-_.each(list,print)
+local list = LAMBDA.shuffle {1,2,3,4,5,6} -- => "{3,2,6,4,1,5}"
+LAMBDA.each(list,print)
 ```
 
 ### same (a, b)
@@ -499,10 +493,10 @@ Tests whether or not all values in each of the passed-in tables exists in both t
 ```lua
 local a = {'a','b','c','d'}      
 local b = {'b','a','d','c'}
-_.same(a,b) -- => true
+LAMBDA.same(a,b) -- => true
 
 b[#b+1] = 'e'
-_.same(a,b) -- => false
+LAMBDA.same(a,b) -- => false
 ```
 
 ### sort (t, comp)
@@ -510,13 +504,13 @@ _.same(a,b) -- => false
 Sorts a collection.
 
 ```lua
-_.sort({'b','a','d','c'}) -- => "{'a','b','c','d'}"
+LAMBDA.sort({'b','a','d','c'}) -- => "{'a','b','c','d'}"
 ```
 
 Handles custom comparison functions.
 
 ```lua
-_.sort({'b','a','d','c'}, function(a,b) 
+LAMBDA.sort({'b','a','d','c'}, function(a,b) 
   return a:byte() > b:byte() 
 end) -- => "{'d','c','b','a'}"
 ```
@@ -526,7 +520,7 @@ end) -- => "{'d','c','b','a'}"
 Sorts items in a collection based on the result of running a transform function through every item in the collection.
 
 ```lua
-local r = _.sortBy({1,2,3,4,5}, math.sin)
+local r = LAMBDA.sortBy({1,2,3,4,5}, math.sin)
 print(table.concat(r,','))
 
 -- => {5,4,3,1,2}
@@ -541,8 +535,8 @@ local people ={
 	{name = 'steve', age = 35},
 	{name = 'henry', age = 19},
 }
-local r = _.sortBy(people, 'age')
-_.each(r, function(__,v) print(v.age, v.name)	end)
+local r = LAMBDA.sortBy(people, 'age')
+LAMBDA.each(r, function(__,v) print(v.age, v.name)	end)
 
 -- => 19	henry
 -- => 35	steve
@@ -560,8 +554,8 @@ local people ={
 	{name = 'steve', age = 35},
 	{name = 'henry', age = 19},
 }
-local r = _.sortBy(people, 'age', function(a,b) return a > b end)
-_.each(r, function(__,v) print(v.age, v.name)	end)
+local r = LAMBDA.sortBy(people, 'age', function(a,b) return a > b end)
+LAMBDA.each(r, function(__,v) print(v.age, v.name)	end)
 
 -- => 55	louis
 -- => 40	albert
@@ -569,10 +563,10 @@ _.each(r, function(__,v) print(v.age, v.name)	end)
 -- => 19	henry
 ```
 
-The `transform` function defaults to `_.indentity` and in that case, `_.sortBy` behaves like `_.sort`.
+The `transform` function defaults to `LAMBDA.indentity` and in that case, `LAMBDA.sortBy` behaves like `LAMBDA.sort`.
 
 ```lua
-local r = _.sortBy({1,2,3,4,5})
+local r = LAMBDA.sortBy({1,2,3,4,5})
 print(table.concat(r,','))
 
 -- => {1,2,3,4,5}
@@ -583,11 +577,11 @@ print(table.concat(r,','))
 Groups values in a collection depending on their return value when passed to a predicate test.
 
 ```lua
-_.groupBy({0,1,2,3,4,5,6},function(i,value) 
+LAMBDA.groupBy({0,1,2,3,4,5,6},function(i,value) 
   return value%2==0 and 'even' or 'odd'
 end) -- => "{odd = {1,3,5}, even = {0,2,4,6}}"
 
-_.groupBy({0,'a',true, false,nil,b,0.5},function(i,value) 
+LAMBDA.groupBy({0,'a',true, false,nil,b,0.5},function(i,value) 
   return type(value) 
 end) -- => "{number = {0,0.5}, string = {'a'}, boolean = {true, false}}"		
 ```
@@ -597,7 +591,7 @@ end) -- => "{number = {0,0.5}, string = {'a'}, boolean = {true, false}}"
 Splits a table in subsets and provide the count for each subset.
 
 ```lua
-_.countBy({0,1,2,3,4,5,6},function(i,value) 
+LAMBDA.countBy({0,1,2,3,4,5,6},function(i,value) 
   return value%2==0 and 'even' or 'odd'
 end) -- => "{odd = 3, even = 4}"
 ```
@@ -607,15 +601,15 @@ end) -- => "{odd = 3, even = 4}"
 When given a table, provides the count for the very number of values in that table.
 
 ```lua
-_.size {1,2,3} -- => 3
-_.size {one = 1, two = 2} -- => 2
+LAMBDA.size {1,2,3} -- => 3
+LAMBDA.size {one = 1, two = 2} -- => 2
 ```
 
 When given a vararg list of argument, returns the count of these arguments.
 
 ```lua
-_.size(1,2,3) -- => 3
-_.size('a','b',{}, function() end) -- => 4
+LAMBDA.size(1,2,3) -- => 3
+LAMBDA.size('a','b',{}, function() end) -- => 4
 ```
 
 ### containsKeys (t, other)
@@ -623,9 +617,9 @@ _.size('a','b',{}, function() end) -- => 4
 Checks whether a table has all the keys existing in another table.
 
 ```lua
-_.contains({1,2,3,4},{1,2,3}) -- => true
-_.contains({1,2,'d','b'},{1,2,3,5}) -- => true
-_.contains({x = 1, y = 2, z = 3},{x = 1, y = 2}) -- => true
+LAMBDA.contains({1,2,3,4},{1,2,3}) -- => true
+LAMBDA.contains({1,2,'d','b'},{1,2,3,5}) -- => true
+LAMBDA.contains({x = 1, y = 2, z = 3},{x = 1, y = 2}) -- => true
 ```
 
 ### sameKeys (tA, tB)
@@ -633,9 +627,9 @@ _.contains({x = 1, y = 2, z = 3},{x = 1, y = 2}) -- => true
 Checks whether both tables features the same keys:
 
 ```lua
-_.sameKeys({1,2,3,4},{1,2,3}) -- => false
-_.sameKeys({1,2,'d','b'},{1,2,3,5}) -- => true
-_.sameKeys({x = 1, y = 2, z = 3},{x = 1, y = 2}) -- => false
+LAMBDA.sameKeys({1,2,3,4},{1,2,3}) -- => false
+LAMBDA.sameKeys({1,2,'d','b'},{1,2,3,5}) -- => true
+LAMBDA.sameKeys({x = 1, y = 2, z = 3},{x = 1, y = 2}) -- => false
 ```
 
 **[[⬆]](#TOC)**
@@ -647,8 +641,8 @@ _.sameKeys({x = 1, y = 2, z = 3},{x = 1, y = 2}) -- => false
 Samples `n` values from array.
 
 ```lua
-local array = _.range(1,20)
-local sample = _.sample(array, 3)
+local array = LAMBDA.range(1,20)
+local sample = LAMBDA.sample(array, 3)
 print(table.concat(sample,','))
 
 -- => {12,11,15}
@@ -657,8 +651,8 @@ print(table.concat(sample,','))
 `n` defaults to 1. In that case, a single value will be returned.
 
 ```lua
-local array = _.range(1,20)
-local sample = _.sample(array)
+local array = LAMBDA.range(1,20)
+local sample = LAMBDA.sample(array)
 print(sample)
 
 -- => 12
@@ -672,13 +666,13 @@ Returns an array of values randomly selected from a given array.
 In case `seed` is provided, it is used for deterministic sampling.
 
 ```lua
-local array = _.range(1,20)
-local sample = _.sampleProb(array, 0.2)
+local array = LAMBDA.range(1,20)
+local sample = LAMBDA.sampleProb(array, 0.2)
 print(table.concat(sample,','))
 
 -- => 5,11,12,15
 
-sample = _.sampleProb(array, 0.2, os.time())
+sample = LAMBDA.sampleProb(array, 0.2, os.time())
 print(table.concat(sample,','))
 
 -- => 1,6,10,12,15,20 (or similar)
@@ -689,7 +683,7 @@ print(table.concat(sample,','))
 Converts a vararg list of arguments to an array.
 
 ```lua
-_.toArray(1,2,8,'d','a',0) -- => "{1,2,8,'d','a',0}"
+LAMBDA.toArray(1,2,8,'d','a',0) -- => "{1,2,8,'d','a',0}"
 ```
 
 ### find (array, value, from)
@@ -697,14 +691,14 @@ _.toArray(1,2,8,'d','a',0) -- => "{1,2,8,'d','a',0}"
 Looks for a value in a given array and returns the position of the first occurence.
 
 ```lua
-_.find({{4},{3},{2},{1}},{3}) -- => 2
+LAMBDA.find({{4},{3},{2},{1}},{3}) -- => 2
 ```
 
 It can also start the search at a specific position in the array:
 
 ```lua
 -- search value 4 starting from index 3
-_.find({1,4,2,3,4,5},4,3) -- => 5
+LAMBDA.find({1,4,2,3,4,5},4,3) -- => 5
 ```
 
 ### reverse (array)
@@ -712,7 +706,7 @@ _.find({1,4,2,3,4,5},4,3) -- => 5
 Reverses an array.
 
 ```lua
-_.reverse({1,2,3,'d'}) -- => "{'d',3,2,1}"
+LAMBDA.reverse({1,2,3,'d'}) -- => "{'d',3,2,1}"
 ```
 
 ### fill (array, value, i, j)
@@ -720,49 +714,49 @@ _.reverse({1,2,3,'d'}) -- => "{'d',3,2,1}"
 Replaces all elements in a given array with a given value.
 
 ```lua
-local array = _.range(1,5)
-_.fill(array, 0) -- => {0,0,0,0,0}
+local array = LAMBDA.range(1,5)
+LAMBDA.fill(array, 0) -- => {0,0,0,0,0}
 ```
 
 It can start replacing value at a specific index.
 
 ```lua
-local array = _.range(1,5)
-_.fill(array,0,3) -- => {1,2,0,0,0}
+local array = LAMBDA.range(1,5)
+LAMBDA.fill(array,0,3) -- => {1,2,0,0,0}
 ```
 
 It can replace only values within a specific range.
 
 ```lua
-local array = _.range(1,5)
-_.fill(array,0,2,4) -- => {1,0,0,0,5}
+local array = LAMBDA.range(1,5)
+LAMBDA.fill(array,0,2,4) -- => {1,0,0,0,5}
 ```
 
 In case the upper bound index i greather than the array size, it will enlarge the array.
 
 ```lua
-local array = _.range(1,5)
-_.fill(array,0,5,10) -- => {1,2,3,4,0,0,0,0,0,0}
+local array = LAMBDA.range(1,5)
+LAMBDA.fill(array,0,5,10) -- => {1,2,3,4,0,0,0,0,0,0}
 ```
 
 ### selectWhile (array, f, ...
-*Aliases: `_.takeWhile`*.
+*Aliases: `LAMBDA.takeWhile`*.
 
 Collects values as long as they pass a given test. Stops on the first non-passing test.
 
 ```lua
-_.selectWhile({2,4,5,8}, function(i,v)
+LAMBDA.selectWhile({2,4,5,8}, function(i,v)
   return v%2==0
 end) -- => "{2,4}"
 ```
 
 ### dropWhile (array, f, ...
-*Aliases: `_.rejectWhile`*.
+*Aliases: `LAMBDA.rejectWhile`*.
 
 Removes values as long as they pass a given test. Stops on the first non-passing test.
 
 ```lua
-_.dropWhile({2,4,5,8}, function(i,v)
+LAMBDA.dropWhile({2,4,5,8}, function(i,v)
   return v%2==0
 end) -- => "{5,8}"
 ```
@@ -772,14 +766,14 @@ end) -- => "{5,8}"
 Returns the index at which a value should be inserted to preserve order.
 
 ```lua
-_.sortedIndex({1,2,3},4) -- => 4
+LAMBDA.sortedIndex({1,2,3},4) -- => 4
 ```
 
 Can take a custom comparison functions.
 
 ```lua
 local comp = function(a,b) return a<b end
-_.sortedIndex({-5,0,4,4},3,comp) -- => 3
+LAMBDA.sortedIndex({-5,0,4,4},3,comp) -- => 3
 ```
 
 ### indexOf (array, value)
@@ -787,7 +781,7 @@ _.sortedIndex({-5,0,4,4},3,comp) -- => 3
 Returns the index of a value in an array.
 
 ```lua
-_.indexOf({1,2,3},2) -- => 2
+LAMBDA.indexOf({1,2,3},2) -- => 2
 ```
 
 ### lastIndexOf (array, value)
@@ -795,7 +789,7 @@ _.indexOf({1,2,3},2) -- => 2
 Returns the index of the last occurence of a given value in an array.
 
 ```lua
-_.lastIndexOf({1,2,2,3},2) -- => 3
+LAMBDA.lastIndexOf({1,2,2,3},2) -- => 3
 ```
 
 ### findIndex (array, predicate, ...)
@@ -805,7 +799,7 @@ Returns the first index at which a predicate passes a truth test.
 ```lua
 local array = {1,2,3,4,5,6}
 local function multipleOf3(__,v) return v%3==0 end
-_.findIndex(array, multipleOf3) -- => 3
+LAMBDA.findIndex(array, multipleOf3) -- => 3
 ```
 
 ### findLastIndex (array, predicate, ...)
@@ -815,7 +809,7 @@ Returns the last index at which a predicate passes a truth test.
 ```lua
 local array = {1,2,3,4,5,6}
 local function multipleOf3(__,v) return v%3==0 end
-_.findLastIndex(array, multipleOf3) -- => 6
+LAMBDA.findLastIndex(array, multipleOf3) -- => 6
 ```
 
 ### addTop (array, ...)
@@ -824,7 +818,7 @@ Adds given values at the top of an array. The latter values bubbles at the top.
 
 ```lua
 local array = {1}
-_.addTop(array,1,2,3,4) -- => "{4,3,2,1,1}"
+LAMBDA.addTop(array,1,2,3,4) -- => "{4,3,2,1,1}"
 ```
 
 ### push (array, ...)
@@ -833,17 +827,17 @@ Adds given values at the end of an array.
 
 ```lua
 local array = {1}
-_.push(array,1,2,3,4) -- => "{1,1,2,3,4}"
+LAMBDA.push(array,1,2,3,4) -- => "{1,1,2,3,4}"
 ```
 
 ### pop (array, n)
-*Aliases: `_.shift`*.
+*Aliases: `LAMBDA.shift`*.
 
 Removes and returns the first value in an array.
 
 ```lua
 local array = {1,2,3}
-local pop = _.pop(array) -- => "pop = 1", "array = {2,3}"
+local pop = LAMBDA.pop(array) -- => "pop = 1", "array = {2,3}"
 ```
 
 ### unshift (array, n)
@@ -852,26 +846,26 @@ Removes and returns the last value in an array.
 
 ```lua
 local array = {1,2,3}
-local value = _.unshift(array) -- => "value = 3", "array = {1,2}"
+local value = LAMBDA.unshift(array) -- => "value = 3", "array = {1,2}"
 ```
 
 ### pull (array, ...)
-*Aliases: `_.remove`*.
+*Aliases: `LAMBDA.remove`*.
 
 Removes all provided values from a given array.
 
 ```lua
-_.pull({1,2,1,2,3,4,3},1,2,3) -- => "{4}"
+LAMBDA.pull({1,2,1,2,3,4,3},1,2,3) -- => "{4}"
 ```
 
 ### removeRange (array, start, finish)
-*Aliases: `_.rmRange`, `_.chop`*.
+*Aliases: `LAMBDA.rmRange`, `LAMBDA.chop`*.
 
 Trims out all values index within a range.
 
 ```lua
 local array = {1,2,3,4,5,6,7,8,9}
-_.removeRange(array, 3,8) -- => "{1,2,9}"
+LAMBDA.removeRange(array, 3,8) -- => "{1,2,9}"
 ```
 
 ### chunk (array, f, ...)
@@ -881,27 +875,27 @@ value of `f(key,value,...)`. Consecutive elements which return the same value ar
 
 ```lua
 local t = {1,1,2,3,3,4}
-_.chunk(t, function(k,v) return v%2==0 end) -- => "{{1,1},{2},{3,3},{4}}"
+LAMBDA.chunk(t, function(k,v) return v%2==0 end) -- => "{{1,1},{2},{3,3},{4}}"
 ```
 
 ### slice (array, start, finish)
-*Aliases: `_.sub`*.
+*Aliases: `LAMBDA.sub`*.
 
 Slices and returns a part of an array.
 
 ```lua
 local array = {1,2,3,4,5,6,7,8,9}
-_.slice(array, 3,6) -- => "{3,4,5,6}"
+LAMBDA.slice(array, 3,6) -- => "{3,4,5,6}"
 ```
 
 ### first (array, n)
-*Aliases: `_.head`, `_.take`*.
+*Aliases: `LAMBDA.head`, `LAMBDA.take`*.
 
 Returns the first N elements in an array.
 
 ```lua
 local array = {1,2,3,4,5,6,7,8,9}
-_.first(array,3) -- => "{1,2,3}"
+LAMBDA.first(array,3) -- => "{1,2,3}"
 ```
 
 ### initial (array, n)
@@ -910,27 +904,27 @@ Excludes the last N elements in an array.
 
 ```lua
 local array = {1,2,3,4,5,6,7,8,9}
-_.initial(array,5) -- => "{1,2,3,4}"
+LAMBDA.initial(array,5) -- => "{1,2,3,4}"
 ```
 
 ### last (array, n)
-*Aliases: `_.skip`*.
+*Aliases: `LAMBDA.skip`*.
 
 Returns the last N elements in an array.
 
 ```lua
 local array = {1,2,3,4,5,6,7,8,9}
-_.last(array,3) -- => "{7,8,9}"
+LAMBDA.last(array,3) -- => "{7,8,9}"
 ```
 
 ### rest (array, index)
-*Aliases: `_.tail`*.
+*Aliases: `LAMBDA.tail`*.
 
 Trims out all values indexed before *index*.
 
 ```lua
 local array = {1,2,3,4,5,6,7,8,9}
-_.rest(array,6) -- => "{6,7,8,9}"
+LAMBDA.rest(array,6) -- => "{6,7,8,9}"
 ```
 
 ### nth (array, index)
@@ -939,7 +933,7 @@ Returns the value at *index*.
 
 ```lua
 local array = {1,2,3,4,5,6}
-_.nth(array,3) -- => "3"
+LAMBDA.nth(array,3) -- => "3"
 ```
 
 ### compact (array)
@@ -947,7 +941,7 @@ _.nth(array,3) -- => "3"
 Trims out all falsy values.
 
 ```lua
-_.compact {a,'aa',false,'bb',true} -- => "{'aa','bb',true}"
+LAMBDA.compact {a,'aa',false,'bb',true} -- => "{'aa','bb',true}"
 ```
 
 ### flatten (array, shallow)
@@ -955,23 +949,23 @@ _.compact {a,'aa',false,'bb',true} -- => "{'aa','bb',true}"
 Flattens a nested array.
 
 ```lua
-_.flatten({1,{2,3},{4,5,{6,7}}}) -- => "{1,2,3,4,5,6,7}"
+LAMBDA.flatten({1,{2,3},{4,5,{6,7}}}) -- => "{1,2,3,4,5,6,7}"
 ```
 
 When given arg "shallow", flatten only at the first level.
 
 ```lua
-_.flatten({1,{2},{{3}}},true) -- => "{1,{2},{{3}}}"
+LAMBDA.flatten({1,{2},{{3}}},true) -- => "{1,{2},{{3}}}"
 ```
 
 ### difference (array, array2)
-*Aliases: `_.without`, `_.diff`*.
+*Aliases: `LAMBDA.without`, `LAMBDA.diff`*.
 
 Returns values in the given array not present in a second array.
 
 ```lua
 local array = {1,2,'a',4,5}
-_.difference(array,{1,'a'}) -- => "{2,4,5}"
+LAMBDA.difference(array,{1,'a'}) -- => "{2,4,5}"
 ```
 
 ### union (...)
@@ -982,7 +976,7 @@ Produces a duplicate-free union of all passed-in arrays.
 local A = {'a'}
 local B = {'a',1,2,3}
 local C = {2,10}
-_.union(A,B,C) -- => "{'a',1,2,3,10}"
+LAMBDA.union(A,B,C) -- => "{'a',1,2,3,10}"
 ```
 
 ### intersection (array, ...)
@@ -993,48 +987,48 @@ Returns the intersection (common-part) of all passed-in arrays:
 local A = {'a'}
 local B = {'a',1,2,3}
 local C = {2,10,1,'a'}
-_.intersection(A,B,C) -- => "{'a',2,1}"
+LAMBDA.intersection(A,B,C) -- => "{'a',2,1}"
 ```
 
 ### symmetricDifference (array, array2)
-*Aliases: `_.symdiff`,`_.xor`*.
+*Aliases: `LAMBDA.symdiff`,`LAMBDA.xor`*.
 
 Returns values in the first array not present in the second and also values in the second array not present in the first one.
 
 ```lua
 local array = {1,2,3}
 local array2 = {1,4,5}
-_.symmetricDifference(array, array2) -- => "{2,3,4,5}"
+LAMBDA.symmetricDifference(array, array2) -- => "{2,3,4,5}"
 ```
 
 ### unique (array)
-*Aliases: `_.uniq`*.
+*Aliases: `LAMBDA.uniq`*.
 
 Makes an array duplicate-free.
 
 ```lua
-_.unique {1,1,2,2,3,3,4,4,4,5} -- => "{1,2,3,4,5}"
+LAMBDA.unique {1,1,2,2,3,3,4,4,4,5} -- => "{1,2,3,4,5}"
 ```
 
 ### isunique (array)
-*Aliases: `_.isuniq`*.
+*Aliases: `LAMBDA.isuniq`*.
 
 Checks if a given array contains no duplicate value.
 
 ```lua
-_.isunique({1,2,3,4,5}) -- => true
-_.isunique({1,2,3,4,4}) -- => false
+LAMBDA.isunique({1,2,3,4,5}) -- => true
+LAMBDA.isunique({1,2,3,4,4}) -- => false
 ```
 
 ### zip (...)
-*Aliases: `_.transpose`*.
+*Aliases: `LAMBDA.transpose`*.
 
 Zips values from different arrays, on the basis on their common keys.
 
 ```lua
 local names = {'Bob','Alice','James'}
 local ages = {22, 23}
-_.zip(names,ages) -- => "{{'Bob',22},{'Alice',23},{'James'}}"
+LAMBDA.zip(names,ages) -- => "{{'Bob',22},{'Alice',23},{'James'}}"
 ```
 
 ### append (array, other)
@@ -1042,7 +1036,7 @@ _.zip(names,ages) -- => "{{'Bob',22},{'Alice',23},{'James'}}"
 Appends two arrays.
 
 ```lua
-_.append({1,2,3},{'a','b'}) -- => "{1,2,3,'a','b'}"
+LAMBDA.append({1,2,3},{'a','b'}) -- => "{1,2,3,'a','b'}"
 ```
 
 ### interleave (...)
@@ -1052,7 +1046,7 @@ Interleaves values from passed-in arrays.
 ```lua
 t1 = {1, 2, 3}
 t2 = {'a', 'b', 'c'}
-_.interleave(t1, t2) -- => "{1,'a',2,'b',3,'c'}"
+LAMBDA.interleave(t1, t2) -- => "{1,'a',2,'b',3,'c'}"
 ```
 
 ### interpose (value, array)
@@ -1060,7 +1054,7 @@ _.interleave(t1, t2) -- => "{1,'a',2,'b',3,'c'}"
 Interposes a value between consecutive values in an arrays.
 
 ```lua
-_.interleave('a', {1,2,3}) -- => "{1,'a',2,'a',3}"
+LAMBDA.interleave('a', {1,2,3}) -- => "{1,'a',2,'a',3}"
 ```
 
 ### range (...)
@@ -1068,19 +1062,19 @@ _.interleave('a', {1,2,3}) -- => "{1,'a',2,'a',3}"
 Generates an arithmetic sequence.
 
 ```lua
-_.range(1,4) -- => "{1,2,3,4}"
+LAMBDA.range(1,4) -- => "{1,2,3,4}"
 ```
 
 In case a single value is provided, it generates a sequence from 0 to that value.
 
 ```
-_.range(3) -- => "{0,1,2,3}"
+LAMBDA.range(3) -- => "{0,1,2,3}"
 ```
 
 The incremental step can also be provided as third argument.
 
 ```lua
-_.range(0,2,0.7) -- => "{0,0.7,1.4}"
+LAMBDA.range(0,2,0.7) -- => "{0,0.7,1.4}"
 ```
 
 ### rep (value, n)
@@ -1088,17 +1082,17 @@ _.range(0,2,0.7) -- => "{0,0.7,1.4}"
 Generates a list of n repetitions of a value.
 
 ```lua
-_.rep(4,3) -- => "{4,4,4}"
+LAMBDA.rep(4,3) -- => "{4,4,4}"
 ```
 
 ### partition (array, n, pad)
-*Aliases: `_.part`*.
+*Aliases: `LAMBDA.part`*.
 
 Returns an iterator function for partitions of a given array.
 
 ```lua
 local t = {1,2,3,4,5,6}
-for p in _.partition(t,2) do
+for p in LAMBDA.partition(t,2) do
   print(table.concat(p, ','))
 end
 
@@ -1107,7 +1101,7 @@ end
 -- => 5,6
 
 local t = {1,2,3,4,5,6}
-for p in _.partition(t,4) do
+for p in LAMBDA.partition(t,4) do
   print(table.concat(p, ','))
 end
 
@@ -1119,7 +1113,7 @@ In case the last partition has less elements than desired, a 3rd argument can be
 
 ```lua
 local t = {1,2,3,4,5,6}
-for p in _.partition(t,4,0) do
+for p in LAMBDA.partition(t,4,0) do
   print(table.concat(p, ','))
 end
 
@@ -1133,7 +1127,7 @@ Returns an iterator function which provides overlapping subsequences of a given 
 
 ```lua
 local t = {1,2,3,4,5,6,7}
-for p in _.sliding(t,3) do
+for p in LAMBDA.sliding(t,3) do
 	print(table.concat(p,','))
 end
 
@@ -1141,14 +1135,14 @@ end
 -- => 3,4,5
 -- => 5,6,7
 
-for p in _.sliding(t,4) do
+for p in LAMBDA.sliding(t,4) do
 	print(table.concat(p,','))
 end
 
 -- => 1,2,3,4
 -- => 4,5,6,7
 
-for p in _.sliding(t,5) do
+for p in LAMBDA.sliding(t,5) do
 	print(table.concat(p,','))
 end
 
@@ -1160,7 +1154,7 @@ In case the last subsequence wil not match the exact desired length, it can be a
 
 ```lua
 local t = {1,2,3,4,5,6,7}
-for p in _.sliding(t,5,0) do
+for p in LAMBDA.sliding(t,5,0) do
 	print(table.concat(p,','))
 end
 
@@ -1169,13 +1163,13 @@ end
 ```
 
 ### permutation (array)
-*Aliases: `_.perm`*.
+*Aliases: `LAMBDA.perm`*.
 
 Returns an iterator function for permutations of a given array.
 
 ```lua
 t = {'a','b','c'}
-for p in _.permutation(t) do
+for p in LAMBDA.permutation(t) do
   print(table.concat(p))
 end
 
@@ -1188,21 +1182,21 @@ end
 ```
 
 ### invert (array)
-*Aliases: `_.mirror`*.
+*Aliases: `LAMBDA.mirror`*.
 
 Switches <tt>key-value</tt> pairs:
 
 ```lua
-_.invert {'a','b','c'} -- => "{a=1, b=2, c=3}"
+LAMBDA.invert {'a','b','c'} -- => "{a=1, b=2, c=3}"
 ```
 
 ### concat (array, sep, i, j)
-*Aliases: `_.join`*.
+*Aliases: `LAMBDA.join`*.
 
 Concatenates a given array values:
 
 ```lua
-_.concat({'a',1,0,1,'b'}) -- => 'a101b'
+LAMBDA.concat({'a',1,0,1,'b'}) -- => 'a101b'
 ```
 
 **[[⬆]](#TOC)**
@@ -1214,7 +1208,7 @@ _.concat({'a',1,0,1,'b'}) -- => 'a101b'
 The no-operation function. Takes nothing, returns nothing. It is being used internally.
 
 ```lua
-_.noop() -- => nil
+LAMBDA.noop() -- => nil
 ```
 
 ### identity (value)
@@ -1223,9 +1217,9 @@ Returns the passed-in value. <br/>
 This function is internally used as a default transformation function.
 
 ```lua
-_.identity(1)-- => 1
-_.identity(false) -- => false
-_.identity('hello!') -- => 'hello!'
+LAMBDA.identity(1)-- => 1
+LAMBDA.identity(false) -- => false
+LAMBDA.identity('hello!') -- => 'hello!'
 ```
 
 ### constant (value)
@@ -1233,14 +1227,14 @@ _.identity('hello!') -- => 'hello!'
 Creates a constant function. This function will continuously yield the same output.
 
 ```lua
-local pi = _.constant(math.pi)
+local pi = LAMBDA.constant(math.pi)
 pi(1) -- => 3.1415926535898
 pi(2) -- => 3.1415926535898
 pi(math.pi) -- => 3.1415926535898
 ```
 
 ### memoize (f, hash)
-*Aliases: `_.cache`*.
+*Aliases: `LAMBDA.cache`*.
 
 Memoizes a slow-running function. It caches the result for a specific input, so that the next time the function is called with the same input, it will lookup the result in its cache, instead of running again the function body.
 
@@ -1248,7 +1242,7 @@ Memoizes a slow-running function. It caches the result for a specific input, so 
 local function fibonacci(n)
   return n < 2 and n or fibonacci(n-1)+fibonacci(n-2)
 end  
-local mem_fibonacci = _.memoize(fibonacci)
+local mem_fibonacci = LAMBDA.memoize(fibonacci)
 fibonacci(20) -- => 6765 (but takes some time)
 mem_fibonacci(20) -- => 6765 (takes less time)
 ```
@@ -1258,7 +1252,7 @@ mem_fibonacci(20) -- => 6765 (takes less time)
 Produces a function that runs only once. Successive calls to this function will still yield the same input.
 
 ```lua
-local sq = _.once(function(a) return a*a end)
+local sq = LAMBDA.once(function(a) return a*a end)
 sq(1) -- => 1
 sq(2) -- => 1
 sq(3) -- => 1
@@ -1272,7 +1266,7 @@ Returns a version of `f` that will run no more than `count` times. Next calls wi
 
 ```lua
 local function greet(someone) return 'hello '..someone end
-local greetOnly3people = _.before(greet, 3)
+local greetOnly3people = LAMBDA.before(greet, 3)
 greetOnly3people('John') -- => 'hello John'
 greetOnly3people('Moe') -- => 'hello Moe'
 greetOnly3people('James') -- => 'hello James'
@@ -1285,7 +1279,7 @@ greetOnly3people('Allan') -- => 'hello James'
 Produces a function that will respond only after a given number of calls.
 
 ```lua
-local f = _.after(_.identity,3)
+local f = LAMBDA.after(LAMBDA.identity,3)
 f(1) -- => nil
 f(2) -- => nil
 f(3) -- => 3
@@ -1300,7 +1294,7 @@ Composes functions. Each function consumes the return value of the one that foll
 local function f(x) return x^2 end
 local function g(x) return x+1 end
 local function h(x) return x/2 end
-local compositae = _.compose(f,g,h)
+local compositae = LAMBDA.compose(f,g,h)
 compositae(10) -- => 36
 compositae(20) -- => 121
 ```
@@ -1313,8 +1307,8 @@ Pipes a value through a series of functions.
 local function f(x) return x^2 end
 local function g(x) return x+1 end
 local function h(x) return x/2 end
-_.pipe(10,f,g,h) -- => 36
-_.pipe(20,f,g,h) -- => 121
+LAMBDA.pipe(10,f,g,h) -- => 36
+LAMBDA.pipe(20,f,g,h) -- => 121
 ```
 
 ### complement (f)
@@ -1322,11 +1316,11 @@ _.pipe(20,f,g,h) -- => 121
 Returns a function which returns the logical complement of a given function.
 
 ```lua
-_.complement(function() return true end)() -- => false
+LAMBDA.complement(function() return true end)() -- => false
 ```
 
 ### juxtapose (value, ...)
-*Aliases: `_.juxt`*.
+*Aliases: `LAMBDA.juxt`*.
 
 Calls a sequence of functions with the same input.
 
@@ -1334,7 +1328,7 @@ Calls a sequence of functions with the same input.
 local function f(x) return x^2 end
 local function g(x) return x+1 end
 local function h(x) return x/2 end
-_.juxtapose(10, f, g, h) -- => 100, 11, 5
+LAMBDA.juxtapose(10, f, g, h) -- => 100, 11, 5
 ```
 
 ### wrap (f, wrapper)
@@ -1343,7 +1337,7 @@ Wraps a function inside a wrapper. Allows the wrapper to execute code before and
 
 ```lua
 local greet = function(name) return "hi: " .. name end
-local greet_backwards = _.wrap(greet, function(f,arg)
+local greet_backwards = LAMBDA.wrap(greet, function(f,arg)
   return f(arg) ..'\nhi: ' .. arg:reverse()
 end) 
 greet_backwards('John')
@@ -1358,7 +1352,7 @@ Calls a given function `n` times.
 
 ```lua
 local f = ('Lua programming'):gmatch('.')
-_.times(3,f) -- => {'L','u','a'}
+LAMBDA.times(3,f) -- => {'L','u','a'}
 ```
 
 ### bind (f, v)
@@ -1366,7 +1360,7 @@ _.times(3,f) -- => {'L','u','a'}
 Binds a value to be the first argument to a function.
 
 ```lua
-local sqrt2 = _.bind(math.sqrt,2)
+local sqrt2 = LAMBDA.bind(math.sqrt,2)
 sqrt2() -- => 1.4142135623731
 ```
 
@@ -1375,7 +1369,7 @@ sqrt2() -- => 1.4142135623731
 Binds a value to be the second argument to a function.
 
 ```lua
-local last2 = _.bind(_.last,2)
+local last2 = LAMBDA.bind(LAMBDA.last,2)
 last2({1,2,3,4,5,6}) -- => {5,6}
 ```
 
@@ -1385,7 +1379,7 @@ Binds a variable number of values to be the first arguments to a function.
 
 ```lua
 local function out(...) return table.concat {...} end
-local out = _.bindn(out,'OutPut',':',' ')
+local out = LAMBDA.bindn(out,'OutPut',':',' ')
 out(1,2,3) -- => OutPut: 123
 out('a','b','c','d') -- => OutPut: abcd
 ```
@@ -1400,7 +1394,7 @@ local window = {
 	setName = function(w,name) w.name = name end,
 	getName = function(w) return w.name end,
 }
-window = _.bindAll(window, 'setPos', 'setName', 'getName')
+window = LAMBDA.bindAll(window, 'setPos', 'setName', 'getName')
 window.setPos(10,15)
 print(window.x, window.y) -- => 10,15
 
@@ -1411,36 +1405,36 @@ print(window.getName()) -- => 'fooApp'
 ```
 
 ### uniqueId (template, ...)
-*Aliases: `_.uid`*.
+*Aliases: `LAMBDA.uid`*.
 
 Returns an unique integer ID.
 
 ```lua
-_.uniqueId() -- => 1
+LAMBDA.uniqueId() -- => 1
 ```
 
 Can handle string templates for formatted output.
 
 ```lua
-_.uniqueId('ID%s') -- => 'ID2'
+LAMBDA.uniqueId('ID%s') -- => 'ID2'
 ```
 
 Or a function, for the same purpose.
 
 ```lua
 local formatter = function(ID) return '$'..ID..'$' end
-_.uniqueId(formatter) -- => '$ID1$'
+LAMBDA.uniqueId(formatter) -- => '$ID1$'
 ```
 
 ### iterator(f, x)
-*Aliases: `_.iter`*.
+*Aliases: `LAMBDA.iter`*.
 
 Returns an iterator function which constinuously applies a function `f` onto an input `x`.
 For example, let us go through the powers of two.
 
 ```lua
 local function po2(x) return x*2 end
-local function iter_po2 = _.iterator(po2, 1)
+local function iter_po2 = LAMBDA.iterator(po2, 1)
 iter_po2() -- => 2
 iter_po2() -- => 4
 iter_po2() -- => 8
@@ -1453,7 +1447,7 @@ Iterates a given iterator function and returns its values packed in an array.
 ```lua
 local text = 'letters'
 local chars = string.gmatch(text, '.')
-local letters = _.array(chars) -- => {'l','e','t','t','e','r','s'}
+local letters = LAMBDA.array(chars) -- => {'l','e','t','t','e','r','s'}
 ```
 
 ### flip (f)
@@ -1462,7 +1456,7 @@ Creates a function of `f` with arguments flipped in reverse order.
 
 ```lua
 local function f(...) return table.concat({...}) end
-local flipped = _.flip(f)
+local flipped = LAMBDA.flip(f)
 flipped('a','b','c') -- => 'cba'
 ```
 
@@ -1472,7 +1466,7 @@ Creates a function that invokes a set of transforms with the arguments it receiv
 One can use use for example to get the tuple of min and max values from a set of values
 
 ```lua
-local minmax = _.over(math.min, math.max)
+local minmax = LAMBDA.over(math.min, math.max)
 minmax(5,10,12,4,3) -- => {3,12}
 ```
 
@@ -1495,7 +1489,7 @@ local function allpositive(...)
 	return true 	
 end
 
-local allok = _.overEvery(alleven, allpositive)
+local allok = LAMBDA.overEvery(alleven, allpositive)
 
 allok(2,4,-1,8) -- => false
 allok(10,3,2,6) -- => false
@@ -1521,7 +1515,7 @@ local function allpositive(...)
 	return true 	
 end
 
-local anyok = _.overSome(alleven,allpositive)
+local anyok = LAMBDA.overSome(alleven,allpositive)
 
 anyok(2,4,-1,8) -- => false
 anyok(10,3,2,6) -- => true
@@ -1536,7 +1530,7 @@ Creates a function that invokes `f` with its arguments transformed
 local function f(x, y) return x, y end
 local function triple(x) retun x*3 end
 local function square(x) retun x^2 end
-local new_f = _.overArgs(f, triple, square)
+local new_f = LAMBDA.overArgs(f, triple, square)
 
 new_f(1,2) -- => 3, 4
 new_f(10,10) -- => 30, 100
@@ -1548,7 +1542,7 @@ In case the number of arguments is greater than the number of transforms, the re
 local function f(x, y, z) return x, y, z end
 local function triple(x) retun x*3 end
 local function square(x) retun x^2 end
-local new_f = _.overArgs(f, triple, square)
+local new_f = LAMBDA.overArgs(f, triple, square)
 
 new_f(1,2,3) -- => 3, 4, 3
 new_f(10,10,10) -- => 30, 100, 10
@@ -1560,7 +1554,7 @@ Partially apply a function by filling in any number of its arguments.
 
 ```lua
 local function diff(a, b) return a - b end
-local diffFrom20 = _.partial(diff, 20) -- arg 'a' will be 20 by default
+local diffFrom20 = LAMBDA.partial(diff, 20) -- arg 'a' will be 20 by default
 diffFrom20(5) -- => 15
 ```
 
@@ -1568,23 +1562,23 @@ The string `'_'` can be used as a placeholder in the list of arguments to specif
 
 ```lua
 local function diff(a, b) return a - b end
-local remove5 = _.partial(diff, '_', 5) -- arg 'a' will be given at call-time, but 'b' is set to 5
+local remove5 = LAMBDA.partial(diff, '_', 5) -- arg 'a' will be given at call-time, but 'b' is set to 5
 remove5(20) -- => 15
 ```
 
 ### partialRight (f, ...)
 
-Like `_.partial`, it partially applies a function by filling in any number of its arguments, but from the right.
+Like `LAMBDA.partial`, it partially applies a function by filling in any number of its arguments, but from the right.
 
 ```lua
 local function concat(...) return table.concat({...},',') end
-local concat_right = _.partialRight(concat,'a','b','c')
+local concat_right = LAMBDA.partialRight(concat,'a','b','c')
 concat_right('d') -- => d,a,b,c
 
-concat_right = _.partialRight(concat,'a','b')
+concat_right = LAMBDA.partialRight(concat,'a','b')
 concat_right('c','d') -- => c,d,a,b
 
-concat_right = _.partialRight(concat,'a')
+concat_right = LAMBDA.partialRight(concat,'a')
 concat_right('b','c','d') -- => b,c,d,a
 ```
 
@@ -1593,13 +1587,13 @@ In that case, the first args supplied at runtime will be used to fill the initia
 
 ```lua
 local function concat(...) return table.concat({...},',') end
-local concat_right = _.partialRight(concat,'a','_','c')
+local concat_right = LAMBDA.partialRight(concat,'a','_','c')
 concat_right('d','b') -- => b,a,d,c
 
-concat_right = _.partialRight(concat,'a','b','_')
+concat_right = LAMBDA.partialRight(concat,'a','b','_')
 concat_right('c','d') -- => d,a,b,c
 
-concat_right = _.partialRight(concat,'_','a')
+concat_right = LAMBDA.partialRight(concat,'_','a')
 concat_right('b','c','d') -- => c,d,b,a
 ```
 
@@ -1610,7 +1604,7 @@ Curries a function. If the given function `f` takes multiple arguments, it retur
 
 ```lua
 local function sumOf3args(x,y,z) return x + y + z end
-local curried_sumOf3args = _.curry(sumOf3args, 3)
+local curried_sumOf3args = LAMBDA.curry(sumOf3args, 3)
 sumOf3args(1)(2)(3)) -- => 6
 sumOf3args(0)(6)(9)) -- => 15
 ```
@@ -1619,7 +1613,7 @@ sumOf3args(0)(6)(9)) -- => 15
 
 ```lua
 local function product(x,y) return x * y end
-local curried_product = _.curry(product)
+local curried_product = LAMBDA.curry(product)
 curried_product(5)(4) -- => 20
 curried_product(3)(-5) -- => -15
 curried_product(0)(1) -- => 0
@@ -1636,8 +1630,8 @@ local function wait_count(n)
 	return i
 end
 
-local time, i = _.time(wait_count, 1e6) -- => 0.002 1000000
-local time, i = _.time(wait_count, 1e7) -- => 0.018 10000000
+local time, i = LAMBDA.time(wait_count, 1e6) -- => 0.002 1000000
+local time, i = LAMBDA.time(wait_count, 1e7) -- => 0.018 10000000
 ```
 
 **[[⬆]](#TOC)**
@@ -1649,8 +1643,8 @@ local time, i = _.time(wait_count, 1e7) -- => 0.018 10000000
 Collects the names of an object attributes.
 
 ```lua
-_.keys({1,2,3}) -- => "{1,2,3}"
-_.keys({x = 0, y = 1}) -- => "{'y','x'}"
+LAMBDA.keys({1,2,3}) -- => "{1,2,3}"
+LAMBDA.keys({x = 0, y = 1}) -- => "{'y','x'}"
 ```
 
 ### values (obj)
@@ -1658,8 +1652,8 @@ _.keys({x = 0, y = 1}) -- => "{'y','x'}"
 Collects the values of an object attributes.
 
 ```lua
-_.values({1,2,3}) -- => "{1,2,3}"
-_.values({x = 0, y = 1}) -- => "{1,0}"
+LAMBDA.values({1,2,3}) -- => "{1,2,3}"
+LAMBDA.values({x = 0, y = 1}) -- => "{1,0}"
 ```
 
 ### kvpairs (obj)
@@ -1668,7 +1662,7 @@ Converts an object to an array-list of key-value pairs.
 
 ```lua
 local obj = {x = 1, y = 2, z = 3}
-_.each(_.kvpairs(obj), function(k,v)
+LAMBDA.each(LAMBDA.kvpairs(obj), function(k,v)
 	print(k, table.concat(v,','))	
 end)
 
@@ -1683,7 +1677,7 @@ Converts an array list of `kvpairs` to an object where keys are taken from the 1
 
 ```lua
 local list_pairs = {{'x',1},{'y',2},{'z',3}}
-obj = _.toObj(list_pairs)
+obj = LAMBDA.toObj(list_pairs)
 
 -- => {x = 1, y = 2, z = 3}
 ```
@@ -1693,7 +1687,7 @@ obj = _.toObj(list_pairs)
 Returns a function that will return the key property of any passed-in object.
 
 ```lua
-local who = _.property('name')
+local who = LAMBDA.property('name')
 local people = {name = 'Henry'}
 who(people) -- => 'Henry'
 ```
@@ -1704,7 +1698,7 @@ Returns a function that will return the key property of any passed-in object.
 
 ```lua
 local people = {name = 'Henry'}
-print(_.propertyOf(people)('name')) -- => 'Henry'
+print(LAMBDA.propertyOf(people)('name')) -- => 'Henry'
 ```
 
 ### toBoolean (value)
@@ -1712,11 +1706,11 @@ print(_.propertyOf(people)('name')) -- => 'Henry'
 Converts a given value to a boolean.
 
 ```lua
-_.toBoolean(true) -- => true
-_.toBoolean(false) -- => false
-_.toBoolean(nil) -- => false
-_.toBoolean({}) -- => true
-_.toBoolean(1) -- => true
+LAMBDA.toBoolean(true) -- => true
+LAMBDA.toBoolean(false) -- => false
+LAMBDA.toBoolean(nil) -- => false
+LAMBDA.toBoolean({}) -- => true
+LAMBDA.toBoolean(1) -- => true
 ```
 
 ### extend (destObj, ...)
@@ -1724,16 +1718,16 @@ _.toBoolean(1) -- => true
 Extends a destination object with the properties of some source objects.
 
 ```lua
-_.extend({},{a = 'b', c = 'd'}) -- => "{a = 'b', c = 'd'}"
+LAMBDA.extend({},{a = 'b', c = 'd'}) -- => "{a = 'b', c = 'd'}"
 ```
 
 ### functions (obj, recurseMt)
-*Aliases: `_.methods`*.
+*Aliases: `LAMBDA.methods`*.
 
 Returns all functions names within an object.
 
 ```lua
-_.functions(coroutine) -- => "{'create','resume','running','status','wrap','yield'}"
+LAMBDA.functions(coroutine) -- => "{'create','resume','running','status','wrap','yield'}"
 ```
 
 ### clone (obj, shallow)
@@ -1742,9 +1736,9 @@ Clones a given object.
 
 ```lua
 local obj = {1,2,3}
-local obj2 = _.clone(obj)
+local obj2 = LAMBDA.clone(obj)
 print(obj2 == obj) -- => false
-print(_.isEqual(obj2, obj)) -- => true
+print(LAMBDA.isEqual(obj2, obj)) -- => true
 ```
 
 ### tap (obj, f, ...)
@@ -1753,9 +1747,9 @@ Invokes a given interceptor function on some object, and then returns the object
 The pased-interceptor is prototyped as `f(obj,...)`.
 
 ```lua
-local v = _.chain({1,2,3,4,5,6,7,8,9,10)
+local v = LAMBDA.chain({1,2,3,4,5,6,7,8,9,10)
   :filter(function(k,v) return v%2~=0 end) -- filters even values
-  :tap(function(v) print('Max is', _.max(v) end) -- Tap max values 
+  :tap(function(v) print('Max is', LAMBDA.max(v) end) -- Tap max values 
   :map(function(k,v) return k^2)
   :value() -- =>	 Max is 9
 ```
@@ -1765,51 +1759,51 @@ local v = _.chain({1,2,3,4,5,6,7,8,9,10)
 Checks if an object has a given attribute.
 
 ```lua
-_.has(_,'has') -- => true
-_.has(coroutine,'resume') -- => true
-_.has(math,'random') -- => true
+LAMBDA.has(_,'has') -- => true
+LAMBDA.has(coroutine,'resume') -- => true
+LAMBDA.has(math,'random') -- => true
 ```
 
 ### pick (obj, ...)
-*Aliases: `_.choose`*.
+*Aliases: `LAMBDA.choose`*.
 
 Collects whilelisted properties of a given object.
 
 ```lua
 local object = {a = 1, b = 2, c = 3}
-_.pick(object,'a','c') -- => "{a = 1, c = 3}"
+LAMBDA.pick(object,'a','c') -- => "{a = 1, c = 3}"
 ```
 
 ### omit (obj, ...)
-*Aliases: `_.drop`*.
+*Aliases: `LAMBDA.drop`*.
 
 Omits blacklisted properties of a given object.
 
 ```lua
 local object = {a = 1, b = 2, c = 3}
-_.omit(object,'a','c') -- => "{b = 2}"
+LAMBDA.omit(object,'a','c') -- => "{b = 2}"
 ```
 
 ### template (obj, template)
-*Aliases: `_.defaults`*.
+*Aliases: `LAMBDA.defaults`*.
 
 Applies a template on an object, preserving existing properties.
 
 ```lua
 local obj = {a = 0}
-_.template(obj,{a = 1, b = 2, c = 3}) -- => "{a=0, c=3, b=2}"
+LAMBDA.template(obj,{a = 1, b = 2, c = 3}) -- => "{a=0, c=3, b=2}"
 ```
 
 ### isEqual (objA, objB, useMt)
-*Aliases: `_.compare`*.
+*Aliases: `LAMBDA.compare`*.
 
 Compares objects:
 
 ```lua
-_.isEqual(1,1) -- => true
-_.isEqual(true,false) -- => false
-_.isEqual(3.14,math.pi) -- => false
-_.isEqual({3,4,5},{3,4,{5}}) -- => false
+LAMBDA.isEqual(1,1) -- => true
+LAMBDA.isEqual(true,false) -- => false
+LAMBDA.isEqual(3.14,math.pi) -- => false
+LAMBDA.isEqual({3,4,5},{3,4,{5}}) -- => false
 ```
 
 ### result (obj, method, ...)
@@ -1817,8 +1811,8 @@ _.isEqual({3,4,5},{3,4,{5}}) -- => false
 Calls an object method, passing it as a first argument the object itself.
 
 ```lua
-_.result('abc','len') -- => 3
-_.result({'a','b','c'},table.concat) -- => 'abc'
+LAMBDA.result('abc','len') -- => 3
+LAMBDA.result({'a','b','c'},table.concat) -- => 'abc'
 ```
 
 ### isTable (t)
@@ -1826,9 +1820,9 @@ _.result({'a','b','c'},table.concat) -- => 'abc'
 Is the given argument an object (i.e a table) ?
 
 ```lua
-_.isTable({}) -- => true
-_.isTable(math) -- => true
-_.isTable(string) -- => true
+LAMBDA.isTable({}) -- => true
+LAMBDA.isTable(math) -- => true
+LAMBDA.isTable(string) -- => true
 ```
 
 ### isCallable (obj)
@@ -1836,10 +1830,10 @@ _.isTable(string) -- => true
 Is the given argument callable ?
 
 ```lua
-_.isCallable(print) -- => true
-_.isCallable(function() end) -- => true
-_.isCallable(setmetatable({},{__index = string}).upper) -- => true
-_.isCallable(setmetatable({},{__call = function() return end})) -- => true
+LAMBDA.isCallable(print) -- => true
+LAMBDA.isCallable(function() end) -- => true
+LAMBDA.isCallable(setmetatable({},{__index = string}).upper) -- => true
+LAMBDA.isCallable(setmetatable({},{__call = function() return end})) -- => true
 ```
 
 ### isArray (obj)
@@ -1847,9 +1841,9 @@ _.isCallable(setmetatable({},{__call = function() return end})) -- => true
 Is the given argument an array (i.e. a sequence) ?
 
 ```lua
-_.isArray({}) -- => true
-_.isArray({1,2,3}) -- => true
-_.isArray({'a','b','c'}) -- => true
+LAMBDA.isArray({}) -- => true
+LAMBDA.isArray({1,2,3}) -- => true
+LAMBDA.isArray({'a','b','c'}) -- => true
 ```
 
 ### isIterable (obj)
@@ -1857,10 +1851,10 @@ _.isArray({'a','b','c'}) -- => true
 Checks if the given object is iterable with `pairs`.
 
 ```lua
-_.isIterable({}) -- => true
-_.isIterable(function() end) -- => false
-_.isIterable(false) -- => false
-_.isIterable(1) -- => false
+LAMBDA.isIterable({}) -- => true
+LAMBDA.isIterable(function() end) -- => false
+LAMBDA.isIterable(false) -- => false
+LAMBDA.isIterable(1) -- => false
 ```
 
 ### isEmpty (obj)
@@ -1868,9 +1862,9 @@ _.isIterable(1) -- => false
 Is the given argument empty ?
 
 ```lua
-_.isEmpty('') -- => true
-_.isEmpty({})  -- => true
-_.isEmpty({'a','b','c'}) -- => false
+LAMBDA.isEmpty('') -- => true
+LAMBDA.isEmpty({})  -- => true
+LAMBDA.isEmpty({'a','b','c'}) -- => false
 ```
 
 ### isString (obj)
@@ -1878,9 +1872,9 @@ _.isEmpty({'a','b','c'}) -- => false
 Is the given argument a string ?
 
 ```lua
-_.isString('') -- => true
-_.isString('Hello') -- => false
-_.isString({}) -- => false
+LAMBDA.isString('') -- => true
+LAMBDA.isString('Hello') -- => false
+LAMBDA.isString({}) -- => false
 ```
 
 ### isFunction (obj)
@@ -1888,9 +1882,9 @@ _.isString({}) -- => false
 Is the given argument a function ?
 
 ```lua
-_.isFunction(print) -- => true
-_.isFunction(function() end) -- => true
-_.isFunction({}) -- => false
+LAMBDA.isFunction(print) -- => true
+LAMBDA.isFunction(function() end) -- => true
+LAMBDA.isFunction({}) -- => false
 ```
 
 ### isNil (obj)
@@ -1898,9 +1892,9 @@ _.isFunction({}) -- => false
 Is the given argument nil ?
 
 ```lua
-_.isNil(nil) -- => true
-_.isNil() -- => true
-_.isNil({}) -- => false
+LAMBDA.isNil(nil) -- => true
+LAMBDA.isNil() -- => true
+LAMBDA.isNil({}) -- => false
 ```
 
 ### isNumber (obj)
@@ -1908,10 +1902,10 @@ _.isNil({}) -- => false
 Is the given argument a number ?
 
 ```lua
-_.isNumber(math.pi) -- => true
-_.isNumber(math.huge) -- => true
-_.isNumber(0/0) -- => true
-_.isNumber() -- => false
+LAMBDA.isNumber(math.pi) -- => true
+LAMBDA.isNumber(math.huge) -- => true
+LAMBDA.isNumber(0/0) -- => true
+LAMBDA.isNumber() -- => false
 ```
 
 ### isNaN (obj)
@@ -1919,8 +1913,8 @@ _.isNumber() -- => false
 Is the given argument NaN ?
 
 ```lua
-_.isNaN(1) -- => false
-_.isNaN(0/0) -- => true
+LAMBDA.isNaN(1) -- => false
+LAMBDA.isNaN(0/0) -- => true
 ```
 
 ### isFinite (obj)
@@ -1928,11 +1922,11 @@ _.isNaN(0/0) -- => true
 Is the given argument a finite number ?
 
 ```lua
-_.isFinite(99e99) -- => true
-_.isFinite(math.pi) -- => true
-_.isFinite(math.huge) -- => false
-_.isFinite(1/0) -- => false
-_.isFinite(0/0) -- => false
+LAMBDA.isFinite(99e99) -- => true
+LAMBDA.isFinite(math.pi) -- => true
+LAMBDA.isFinite(math.huge) -- => false
+LAMBDA.isFinite(1/0) -- => false
+LAMBDA.isFinite(0/0) -- => false
 ```
 
 ### isBoolean (obj)
@@ -1940,10 +1934,10 @@ _.isFinite(0/0) -- => false
 Is the given argument a boolean ?
 
 ```lua
-_.isBoolean(true) -- => true
-_.isBoolean(false) -- => true
-_.isBoolean(1==1) -- => true
-_.isBoolean(print) -- => false
+LAMBDA.isBoolean(true) -- => true
+LAMBDA.isBoolean(false) -- => true
+LAMBDA.isBoolean(1==1) -- => true
+LAMBDA.isBoolean(print) -- => false
 ```
 
 ### isInteger (obj)
@@ -1951,9 +1945,9 @@ _.isBoolean(print) -- => false
 Is the given argument an integer ?
 
 ```lua
-_.isInteger(math.pi) -- => false
-_.isInteger(1) -- => true
-_.isInteger(-1) -- => true
+LAMBDA.isInteger(math.pi) -- => false
+LAMBDA.isInteger(1) -- => true
+LAMBDA.isInteger(-1) -- => true
 ```
 
 **[[⬆]](#TOC)**
@@ -1974,7 +1968,7 @@ local lyrics = {
   "He sleeps all night and he works all day"
 }
 
-local stats = _.chain(lyrics)
+local stats = LAMBDA.chain(lyrics)
   :map(function(k,line)
 	local t = {}
 	for w in line:gmatch('(%w+)') do
@@ -1993,7 +1987,7 @@ local stats = _.chain(lyrics)
 -- =>  }"
 ```
 
-For convenience, you can also use `_(value)` to start chaining methods, instead of `_.chain(value)`.
+For convenience, you can also use `_(value)` to start chaining methods, instead of `LAMBDA.chain(value)`.
 
 Note that one can use `:value()` to unwrap a chained object.
 
@@ -2010,7 +2004,7 @@ All library functions can be imported in a context using `import` into a specifi
 
 ```lua
 local context = {}
-_.import(context)
+LAMBDA.import(context)
 
 context.each({1,2,3},print)
 
@@ -2022,7 +2016,7 @@ context.each({1,2,3},print)
 When no `context` was provided, it defaults to the global environment `_G`.
 
 ```lua
-_.import()
+LAMBDA.import()
 
 each({1,2,3},print)
 
@@ -2035,7 +2029,7 @@ Passing `noConflict` argument leaves untouched conflicting keys while importing 
 
 ```lua
 local context = {each = 1}
-_.import(context, true)
+LAMBDA.import(context, true)
 
 print(context.each) -- => 1
 context.eachi({1,2,3},print)
