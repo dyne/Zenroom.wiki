@@ -42,6 +42,10 @@ in the header, please note the final dash which is pretty important to tell zenr
 
 
 ## Javascript
+### Update Dic 2018
+For **javascript** :tada: now a npm module is available on https://www.npmjs.com/package/zenroom
+
+***
 
 From **javascript** the function `zenroom_exec()` is exposed with four arguments: four strings and one number from 1 to 3 indicating the verbosity of output on the console.
 
