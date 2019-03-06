@@ -1,0 +1,17 @@
+# To build
+
+make cortex-arm
+
+# To launch in qemu
+```
+qemu-system-arm -M lm3s6965evb --kernel src/zenroom.bin -nographic -S -gdb tcp::3333 
+```
+# To connect from gdb-multiarch
+```
+gdb-multiarch
+tar rem:3333
+file src/zenroom.elf
+foc c
+foc s
+foc reg
+```
