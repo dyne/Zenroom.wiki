@@ -1,7 +1,7 @@
 # State Machine extension
 
-Zenroom includes a simple extension to implement finite state machines
-logics in a straightforward way.
+Zenroom may optionally include a simple extension to implement finite
+state machines logics in a straightforward way.
 
 In its simplest form, create a standalone state machine using:
 
