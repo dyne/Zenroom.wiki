@@ -14,6 +14,7 @@ file src/zenroom.elf
 b main
 c
 lay src
+mon system_reset
 foc c
 foc s
 lay reg
