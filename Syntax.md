@@ -22,7 +22,7 @@ Below is a list of tutorials that also apply to Zenroom's implementation of the 
 ## Quick glance
 
 Below the features of LUA's syntax are quickly showcased.
-
+<pre>
 ```lua
 -- Two dashes start a one-line comment.
 
@@ -38,7 +38,7 @@ Below the features of LUA's syntax are quickly showcased.
 num = 42  -- All numbers are doubles.
 -- Don't freak out, 64-bit doubles have 52 bits for
 -- storing exact int values; machine precision is
--- not a problem for ints that need &lt; 52 bits.
+-- not a problem for ints that need < 52 bits.
 
 s = 'walternate'  -- Immutable strings like Python.
 t = "double-quotes are also fine"
@@ -48,12 +48,12 @@ u = [[ Double brackets
 t = nil  -- Undefines t; Lua has garbage collection.
 
 -- Blocks are denoted with keywords like do/end:
-while num &lt; 50 do
+while num < 50 do
   num = num + 1  -- No ++ or += type operators.
 end
 
 -- If clauses:
-if num &gt; 40 then
+if num > 40 then
   print('over 40')
 elseif s ~= 'walternate' then  -- ~= is not equals.
   -- Equality check is == like Python; ok for strs.
@@ -80,7 +80,7 @@ if not aBoolValue then print('twas false') end
 
 -- 'or' and 'and' are short-circuited.
 -- This is similar to the a?b:c operator in C/js:
-ans = aBoolValue and 'yes' or 'no'  --&gt; 'no'
+ans = aBoolValue and 'yes' or 'no'  --> 'no'
 
 karlSum = 0
 for i = 1, 100 do  -- The range includes both ends.
@@ -105,7 +105,7 @@ until num == 0
 ----------------------------------------------------
 
 function fib(n)
-  if n &lt; 2 then return 1 end
+  if n < 2 then return 1 end
   return fib(n - 2) + fib(n - 1)
 end
 
@@ -117,8 +117,8 @@ function adder(x)
 end
 a1 = adder(9)
 a2 = adder(36)
-print(a1(16))  --&gt; 25
-print(a2(64))  --&gt; 100
+print(a1(16))  --> 25
+print(a2(64))  --> 100
 
 -- Returns, func calls, and assignments all work
 -- with lists that may be mismatched in length.
@@ -133,7 +133,7 @@ function bar(a, b, c)
   return 4, 8, 15, 16, 23, 42
 end
 
-x, y = bar('zaphod')  --&gt; prints "zaphod  nil nil"
+x, y = bar('zaphod')  --> prints "zaphod  nil nil"
 -- Now x = 4, y = 8, values 15..42 are discarded.
 
 -- Functions are first-class, may be local/global.
@@ -182,7 +182,7 @@ b = u[{}]     -- We might expect 1729, but it's nil:
 -- b = nil since the lookup fails. It fails
 -- because the key we used is not the same object
 -- as the one used to store the original value. So
--- strings &amp; numbers are more portable keys.
+-- strings & numbers are more portable keys.
 
 -- A one-table-param function call needs no parens:
 function h(x) print(x.key1) end
@@ -266,9 +266,9 @@ eatenBy = myFavs.animal  -- works! thanks, metatable
 -- __concat(a, b)                  for a .. b
 -- __len(a)                        for #a
 -- __eq(a, b)                      for a == b
--- __lt(a, b)                      for a &lt; b
--- __le(a, b)                      for a &lt;= b
--- __index(a, b)  &lt;fn or a table&gt;  for a.b
+-- __lt(a, b)                      for a < b
+-- __le(a, b)                      for a <= b
+-- __index(a, b)  <fn or a table>  for a.b
 -- __newindex(a, b, c)             for a.b = c
 -- __call(a, ...)                  for a(...)
 
@@ -300,7 +300,7 @@ mrDog:makeSound()  -- 'I say woof'         -- 8.
 -- 2. function tablename:fn(...) is the same as
 --    function tablename.fn(self, ...)
 --    The : just adds a first arg called self.
---    Read 7 &amp; 8 below for how self gets its value.
+--    Read 7 & 8 below for how self gets its value.
 -- 3. newObj will be an instance of class Dog.
 -- 4. self = the class being instantiated. Often
 --    self = Dog, but inheritance can change it.
@@ -374,7 +374,7 @@ local mod = require('mod')  -- Run the file mod.lua.
 -- require is the standard way to include modules.
 -- require acts like:     (if not cached; see below)
 local mod = (function ()
-  &lt;contents of mod.lua&gt;
+  <contents of mod.lua>
 end)()
 -- It's like mod.lua is a function body, so that
 -- locals inside mod.lua are invisible outside it.
@@ -393,8 +393,8 @@ local a = require('mod2')  -- Prints Hi!
 local b = require('mod2')  -- Doesn't print; a=b.
 
 -- dofile is like require without caching:
-dofile('mod2.lua')  --&gt; Hi!
-dofile('mod2.lua')  --&gt; Hi! (runs it again)
+dofile('mod2.lua')  --> Hi!
+dofile('mod2.lua')  --> Hi! (runs it again)
 
 -- loadfile loads a lua file but doesn't run it yet.
 f = loadfile('mod2.lua')  -- Call f() to run it.
@@ -441,3 +441,4 @@ Have fun with Lua!
 
 --]]
 ```
+</pre>
