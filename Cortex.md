@@ -11,7 +11,11 @@ qemu-system-arm -M lm3s6965evb --kernel src/zenroom.bin -nographic -S -gdb tcp::
 gdb-multiarch
 tar rem:3333
 file src/zenroom.elf
+b main
+c
+lay src
+mon system_reset
 foc c
 foc s
-foc reg
+lay reg
 ```
