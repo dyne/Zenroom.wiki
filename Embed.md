@@ -1,4 +1,4 @@
-## Embedding Zenroom
+# Embedding Zenroom
 
 Zenroom is designed to facilitate embedding into other native applications and high-level scripting languages. The stable releases distribute compiled library components for Apple/iOS and Google/Android platforms, as well MS/Windows DLL. Golang bindings and a Jupyter kernel are also in experimental phase.
 
@@ -34,4 +34,28 @@ int zenroom_parse_ast(char *script, int verbosity,
                       char *stdout_buf, size_t stdout_len,
                       char *stderr_buf, size_t stderr_len);
 ```
+
+# Language bindings
+
+-This API can be called in similar ways from a variety of languages and wrappers that already facilitate its usage.
+
+## Jvascript
+
+[Javascript NPM package](https://www.npmjs.com/package/zenroom)
+
+```
+npm install zenroom
+```
+
+## Python
+
+[Python language bindings](https://github.com/DECODEproject/zenroom-py)
+
+```
+pip install zenroom
+```
+
+## Golang
+
+[Go language bindings](https://github.com/DECODEproject/zenroom-go)
 
