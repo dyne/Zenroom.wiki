@@ -39,23 +39,58 @@ int zenroom_parse_ast(char *script, int verbosity,
 
 -This API can be called in similar ways from a variety of languages and wrappers that already facilitate its usage.
 
-## Jvascript
+## Javascript
 
 [Javascript NPM package](https://www.npmjs.com/package/zenroom)
 
+💾 Installation
 ```
 npm install zenroom
 ```
 
+🎮 Quick Usage
+
+```javascript
+import zenroom from 'zenroom'
+
+const script = `print("Hello World!")`
+zenroom.script(script).zenroom_exec()
+
+// prints in the console.log "Hello World!"
+```
+
 ## Python
 
-[Python language bindings](https://github.com/DECODEproject/zenroom-py)
+[Python language bindings](https://pypi.org/project/zenroom/)
 
+💾 Installation
 ```
 pip install zenroom
 ```
 
+🎮 Quick Usage
+
+```python
+from zenroom import zenroom
+
+script = "print('Hello world!')"
+result = zenroom.zenroom_exec(script)
+print(result.stdout) // guess what
+```
+
 ## Golang
 
-[Go language bindings](https://github.com/DECODEproject/zenroom-go)
+[Go language bindings](https://godoc.org/github.com/DECODEproject/Zenroom/bindings/golang/zenroom)
 
+💾 Installation
+```
+import "github.com/DECODEproject/Zenroom/bindings/golang/zenroom"
+```
+
+🎮 Quick Usage
+
+```go
+script := []byte(`print("Hello World!")`)
+res, _ := zenroom.Exec(script)
+fmt.Println(string(res))
+```
