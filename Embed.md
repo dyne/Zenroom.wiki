@@ -75,7 +75,7 @@ from zenroom import zenroom
 
 script = "print('Hello world!')"
 result = zenroom.zenroom_exec(script)
-print(result.stdout) // guess what
+print(result.stdout) # guess what
 ```
 
 ## Golang
