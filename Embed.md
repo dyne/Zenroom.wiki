@@ -47,11 +47,15 @@ int zenroom_parse_ast(char *script, int verbosity,
 ```
 npm install zenroom
 ```
+or 
+```
+yarn add zenroom
+```
 
 🎮 Quick Usage
 
 ```javascript
-import zenroom from 'zenroom'
+const zenroom = require('zenroom').default
 
 const script = `print("Hello World!")`
 zenroom.script(script).zenroom_exec()
