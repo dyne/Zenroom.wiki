@@ -27,12 +27,6 @@ In addition to the previously explained arguments, the new ones are:
 - `stderr_buf`: pre-allocated buffer by the called where to copy stderr
 - `stderr_len`: maximum length of the pre-allocated stderr buffer
 
-At last a third call is provided not to execute the script, but to obtain its JSON formatted Abstract Syntax Tree (AST) inside a provided buffer:
-```c
-int zenroom_parse_ast(char *script, int verbosity,
-                      char *stdout_buf, size_t stdout_len,
-                      char *stderr_buf, size_t stderr_len);
-```
 
 # Language bindings
 
