@@ -5,20 +5,19 @@ Zenroom is designed to facilitate embedding into other native applications and h
 To call Zenroom from an host program is very simple, since there isn't an API of calls, but a single call to execute scripts and return their results. The call is called `zenroom_exec` and prints results to the "stderr/stdout" terminal output. Its prototype is common to all libraries:
 
 ```c
-int zenroom_exec(char *script, char *conf, char *keys,
-                 char *data, int verbosity);
+int zencode_exec(char *script, char *conf, char *keys, char *data);
 ```
-The input buffers are all read-only, here their functions:
+
+in case buffers should be used instead of stdout/err file descriptors, this call defines where to print out the output and the maximum sizes allowed for it. Output is NULL terminated. The input buffers are all read-only, here their functions:
 - `script`: a long string containing the script to be executed
 - `conf`: a short configuration string (for now only `umm` supported as value)
 - `keys`: a string often JSON formatted that contains keys (sensitive information)
 - `data`: a string (also JSON formatted) that contains data
-- `verbosity`: a number from 1 to 3 activating more debugging messages
+
 
 In addition to this function there is another one that copies results (error messages and printed output) inside memory buffers:
 ```c
-int zenroom_exec_tobuf(char *script, char *conf, char *keys,
-                       char *data, int verbosity,
+int zenroom_exec_tobuf(char *script, char *conf, char *keys, char *data,
                        char *stdout_buf, size_t stdout_len,
                        char *stderr_buf, size_t stderr_len);
 ```
